@@ -1,0 +1,25 @@
+info:
+  name: patch_identification
+  type: http
+  seq: 5
+
+http:
+  method: PATCH
+  url: http://127.0.0.1:3000/identification/e3c69bb6-7261-4afc-b32a-8c5d44b2c5ca
+  body:
+    type: json
+    data: |+
+      {
+        
+          "name_ar": "ما هذا العك"
+        
+      }
+
+
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

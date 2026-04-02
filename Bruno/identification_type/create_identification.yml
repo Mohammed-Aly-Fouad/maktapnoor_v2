@@ -1,0 +1,26 @@
+info:
+  name: create_identification
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://127.0.0.1:3000/get_all_identifications
+  body:
+    type: json
+    data: |+
+      {
+        "slug": "test ident",
+        "name_en": "اختبار هوية",
+          "name_ar": "test ID"
+        
+      }
+
+
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

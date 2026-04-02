@@ -1,0 +1,61 @@
+-- 1. Create the Trigger Function
+-- This function simply sets the 'updated_at' column to the current time whenever a row is changed.
+CREATE OR REPLACE FUNCTION public.update_modified_column()
+RETURNS TRIGGER AS $$
+BEGIN
+    NEW.updated_at = CURRENT_TIMESTAMP;
+    RETURN NEW;
+END;
+$$ language 'plpgsql';
+
+-- 2. Create the Country Table
+CREATE TABLE IF NOT EXISTS public.country
+(
+    -- 'GENERATED ALWAYS AS IDENTITY' is the modern, cleaner version of 'SERIAL'
+    id INTEGER GENERATED ALWAYS AS IDENTITY,
+    iso_alpha2 CHARACTER(2) NOT NULL,
+    name_en VARCHAR(100) NOT NULL,
+    name_ar VARCHAR(100) NOT NULL,
+    flag_emoji VARCHAR(10),
+    calling_code VARCHAR(10) NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    -- Constraints
+    CONSTRAINT countries_pkey PRIMARY KEY (id),
+    CONSTRAINT countries_iso_alpha2_key UNIQUE (iso_alpha2),
+    CONSTRAINT countries_name_en_key UNIQUE (name_en),
+    CONSTRAINT countries_name_ar_key UNIQUE (name_ar),
+    -- Added uniqueness to the flag_emoji as requested
+    CONSTRAINT countries_flag_emoji_key UNIQUE (flag_emoji)
+);
+
+-- 3. Set Ownership (Optional, depends on your hosting)
+ALTER TABLE public.country OWNER TO avnadmin;
+
+-- 4. Apply the Trigger to the Table
+DROP TRIGGER IF EXISTS update_country_modtime ON public.country;
+CREATE TRIGGER update_country_modtime
+    BEFORE UPDATE ON public.country
+    FOR EACH ROW
+    EXECUTE FUNCTION public.update_modified_column();
+
+
+    Trigger
+    -- country
+CREATE TRIGGER update_country_modtime
+BEFORE UPDATE ON public.country
+FOR EACH ROW
+EXECUTE FUNCTION public.update_modified_column();
+
+-- users
+CREATE TRIGGER update_users_modtime
+BEFORE UPDATE ON public.users
+FOR EACH ROW
+EXECUTE FUNCTION public.update_modified_column();
+
+-- orders
+CREATE TRIGGER update_orders_modtime
+BEFORE UPDATE ON public.orders
+FOR EACH ROW
+EXECUTE FUNCTION public.update_modified_column();

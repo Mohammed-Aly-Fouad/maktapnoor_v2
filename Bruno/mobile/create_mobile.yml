@@ -1,0 +1,28 @@
+info:
+  name: create_mobile
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://127.0.0.1:3000/mobiles
+  body:
+    type: json
+    data: |-
+      
+
+      {
+        "country_id": 49,
+        "id": 29,
+          "is_primary": true,
+          "is_whatsapp": false,
+          "number": "01150601674",
+          "user_id": 29
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

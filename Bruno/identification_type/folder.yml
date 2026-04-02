@@ -1,0 +1,7 @@
+info:
+  name: identification_type
+  type: folder
+  seq: 4
+
+request:
+  auth: inherit

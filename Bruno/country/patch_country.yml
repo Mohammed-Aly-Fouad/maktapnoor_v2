@@ -1,0 +1,23 @@
+info:
+  name: patch_country
+  type: http
+  seq: 1
+
+http:
+  method: PATCH
+  url: http://127.0.0.1:3000/countries/175
+  body:
+    type: json
+    data: |-
+      {
+         
+          "flag_emoji":"💕"
+         
+        }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

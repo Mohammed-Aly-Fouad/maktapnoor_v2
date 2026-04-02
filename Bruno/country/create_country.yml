@@ -1,0 +1,25 @@
+info:
+  name: create_country
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://127.0.0.1:3000/countries
+  body:
+    type: json
+    data: |-
+      {
+        "iso_alpha2": "ZU",
+        "name_en": "Gliddmmer7land",
+        "name_ar": "أرض4 البdريق",
+        "flag_emoji": "🤣",
+        "calling_code": "8588"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

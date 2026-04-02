@@ -1,0 +1,15 @@
+info:
+  name: delete_country
+  type: http
+  seq: 4
+
+http:
+  method: DELETE
+  url: http://127.0.0.1:3000/countries/175
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
