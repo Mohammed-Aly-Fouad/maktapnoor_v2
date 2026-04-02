@@ -1,0 +1,28 @@
+info:
+  name: restore
+  type: http
+  seq: 5
+
+http:
+  method: PATCH
+  url: http://127.0.0.1:3000/emails/20/restore
+  body:
+    type: json
+    data: |+
+      {
+         
+          "id": 51,
+          "is_primary": true,
+          "postal_code": "1001",
+          "user_id": 1
+        
+      }
+
+
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

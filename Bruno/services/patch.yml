@@ -1,0 +1,32 @@
+info:
+  name: patch
+  type: http
+  seq: 6
+
+http:
+  method: PATCH
+  url: http://127.0.0.1:3000/services/52
+  body:
+    type: json
+    data: |-
+      
+      {
+       "address_line": "9B Maadi Degla, Street 200",
+            "city_id": 217,
+            "country_id": 49,
+            "created_at": "2026-03-27T19:02:41.181681Z",
+            "governorate_id": 1,
+            "id": 51,
+            "is_primary": true,
+            "postal_code": "11728",
+            "updated_at": "2026-03-27T19:02:41.181681Z",
+            "user_id": 1
+       
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
